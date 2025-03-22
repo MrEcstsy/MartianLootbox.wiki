@@ -1,1 +1,1 @@
-Welcome to the MartianLootbox wiki!
+This wiki will show examples of the other animations and how specific things work.
