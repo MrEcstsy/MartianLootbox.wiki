@@ -1,93 +1,72 @@
-The plugin is simple to configure, with lootboxes stored in the `lootboxes` folder inside your plugin's data directory. Each lootbox is defined by a `.yml` file, where you can customize rewards, animations, and other settings.
 
-### Example Lootbox Configuration:
+### Understanding the Example Lootbox Configuration
+
+The example YAML configuration defines how to set up lootboxes and their rewards in the plugin. Here's a breakdown of the key components:
+
+#### Lootbox Configuration:
 
 ```yaml
 item:
-  material: CHEST # Material of the lootbox
-  name: "&r&cExample Lootbox"
+  material: CHEST  # Material of the lootbox
+  name: "&r&cExample Lootbox"  # The display name of the lootbox (supports color codes)
   lore:
-    - "&r&7This is an example lootbox"
-animation:
-  type: 0 # Type of animation of the lootbox
-  settings: # Settings will vary depending on the animation type
-    message: "&r&dMartian&fLootbox&8 | &r&6&l* &e&l{AMOUNT}x {ITEM}"
-    broadcast:
-      enable: true
-      header: '&r&e&l(!) &e{PLAYER} has just open the &c&lExample Lootbox &eand has
-        gotten'
-      message: '&r&6&l* &e&l{AMOUNT}x {ITEM}'
-    sound:
-      start: random.click
-      prize: player.levelup
-    skippable: false
-    reward-preview:
-      enable: true
-      items:
-        filler: "BLACK_STAINED_GLASS_PANE"
-        name: " "
-        navigation:
-          back:
-            material: "RED_DYE"
-            name: "&r&c&lBack"
-            lore:
-              - "&r&7Click to go back"
-          next:
-            material: "GREEN_DYE"
-            name: "&r&a&lNext"
-            lore:
-              - "&r&7Click to go next"
-
-rewards:
-  - item: diamond
-    amount: 1
-  - item: diamond_sword
-    name: "&r&cDiamond Sword"
-  - item: diamond_helmet
-    name: "&r&cDiamond Helmet"
-    amount: 1
-    enchantments:
-      - enchant: "protection"
-        level: 4
-  - item: paper
-    amount: 1
-    name: "&r&cBank Note"
-    lore:
-      - "&r&7Right click to claim!"
-    nbt:
-      tag: "banknote"
-      value: 1000
-  - item: gold_ingot
-  - item: iron_ingot
-  - item: oak_plank
-  - item: dirt
-  - item: grass_block
-  - item: stone
-  - item: cobblestone
-  - item: obsidian
-  - item: netherrack
-  - item: end_stone
-  - item: end_stone_brick
-  - item: end_stone_brick_slab
-  - item: stick
-  - item: cobweb
-  - item: sugar_cane
-  - item: glowstone_dust
-  - item: gold_nugget
-  - item: iron_nugget
-  - item: iron_block
-  - item: gold_block
-  - item: diamond_block
-  - item: emerald_block
-  - item: netherite_block
-  - item: coal_block
-  - item: redstone_block
-  - item: lapis_block
-  - item: lapis_lazuli
-  - item: cactus
-bonus-rewards: 
-  - item: diamond_sword
-    enchantments:
-      - enchant: "sharpness"
-        level: 6
+    - "&r&7This is an example lootbox"  # A list of lore (description) for the lootbox
 ```
+
+- **material:** The type of the lootbox (e.g., CHEST, DISPENSER, etc.).
+- **name:** The name displayed for the lootbox, which supports color codes (`&r`, `&c`, etc.).
+- **lore:** A list of lore lines that will be shown when the lootbox is inspected (also supports color codes).
+
+#### Animation Configuration:
+
+```yaml
+animation:
+  type: 0  # Type of animation (0 for no animation, 1 for shuffle, etc.)
+  settings:  # Settings depend on the animation type
+    message: "&r&dMartian&fLootbox&8 | &r&6&l* &e&l{AMOUNT}x {ITEM}"  # The message format displayed during the animation
+    broadcast:
+      enable: true  # Whether to broadcast the lootbox opening event
+      header: '&r&e&l(!) &e{PLAYER} has just opened the &c&lExample Lootbox &eand has gotten'
+      message: '&r&6&l* &e&l{AMOUNT}x {ITEM}'  # The broadcast message format
+    sound:
+      start: random.click  # Sound effect when the lootbox animation starts
+      prize: player.levelup  # Sound effect when the prize is revealed
+    skippable: false  # Whether the animation can be skipped
+```
+
+- **type:** The animation type (e.g., 0 for no animation, 1 for shuffle animation, etc.).
+- **settings:** Customizable settings specific to the animation type, such as the message format, broadcast settings, sound effects, and whether the animation can be skipped.
+
+#### Reward Configuration:
+
+```yaml
+rewards:
+  - item: diamond  # The item you want to give (diamond in this case)
+    amount: 1  # The amount of the item to give
+  - item: diamond_sword  # The item you want to give (diamond sword)
+    name: "&r&cDiamond Sword"  # The display name for the item (supports color codes)
+  - item: diamond_helmet  # Another example item
+    name: "&r&cDiamond Helmet"  # The display name for the item
+    amount: 1  # The amount of the item
+    enchantments:  # Enchantments to apply to the item
+      - enchant: "protection"  # Enchantment type
+        level: 4  # Enchantment level
+  - item: paper  # A different item (e.g., a bank note)
+    amount: 1  # Amount of the item
+    name: "&r&cBank Note"  # Custom name for the bank note
+    lore:  # Lore (description) for the bank note
+      - "&r&7Right click to claim!"
+    nbt:  # NBT data (e.g., custom tags)
+      tag: "banknote"  # Custom tag
+      value: 1000  # The value associated with the banknote
+```
+
+- **item:** Specifies the item type (e.g., `diamond`, `diamond_sword`, etc.).
+- **amount:** Specifies how many of the item to give.
+- **name:** The display name of the item (supports color codes).
+- **lore:** A list of lore (description) lines for the item (also supports color codes).
+- **enchantments:** A list of enchantments to apply to the item.
+  - **enchant:** The enchantment type (e.g., "protection", "sharpness", etc.).
+  - **level:** The level of the enchantment.
+- **nbt:** NBT data (e.g., custom tags and values).
+
